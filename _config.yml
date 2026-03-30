@@ -1,0 +1,8 @@
+title: Rachel Clemo
+description: AI is changing financial services workflows. I'm figuring out how.
+url: ""
+baseurl: ""
+
+markdown: kramdown
+plugins:
+  - jekyll-seo-tag

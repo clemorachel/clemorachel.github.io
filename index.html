@@ -1,0 +1,383 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rachel Clemo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F1EB;
+    --bg-warm: #EDE6DB;
+    --ink: #1A1612;
+    --ink-soft: #3D3530;
+    --ink-muted: #8A7E74;
+    --ink-faint: #B8AFA6;
+    --accent: #1A6B5A;
+    --accent-hover: #238C76;
+    --accent-bg: rgba(26, 107, 90, 0.06);
+    --rule: #D4CBBF;
+    --rule-heavy: #1A1612;
+    --display: 'EB Garamond', Georgia, serif;
+    --body: 'DM Sans', -apple-system, sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  a:hover {
+    color: var(--accent-hover);
+  }
+
+  .container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* --- Header --- */
+  header { padding: 36px 0 0; }
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 36px;
+    border-bottom: 2px solid var(--rule-heavy);
+  }
+  .site-name {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .site-name:hover { color: var(--accent); }
+  nav { display: flex; gap: 24px; }
+  nav a {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+  }
+  nav a:hover { color: var(--ink); }
+
+  /* --- Hero --- */
+  .hero {
+    padding: 56px 0 52px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tagline {
+    font-family: var(--display);
+    font-size: 38px;
+    font-weight: 400;
+    line-height: 1.22;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    margin-bottom: 36px;
+    max-width: 600px;
+    opacity: 0;
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: 0.05s;
+  }
+  .tagline em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .bio {
+    font-size: 16px;
+    line-height: 1.78;
+    color: var(--ink-soft);
+    opacity: 0;
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: 0.2s;
+  }
+  .bio p { margin-bottom: 18px; }
+  .bio p:last-child { margin-bottom: 0; }
+
+  /* --- Sections --- */
+  .section {
+    padding: 44px 0;
+    border-bottom: 1px solid var(--rule);
+    opacity: 0;
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: 0.35s;
+  }
+  .section:last-of-type { border-bottom: none; }
+  .section:nth-of-type(2) { animation-delay: 0.42s; }
+  .section:nth-of-type(3) { animation-delay: 0.48s; }
+  .section:nth-of-type(4) { animation-delay: 0.54s; }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-muted);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* --- Projects --- */
+  .project-grid { list-style: none; }
+  .project-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: baseline;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.15s, padding 0.15s;
+  }
+  .project-row:last-child { border-bottom: none; }
+  .project-row:hover {
+    background: var(--accent-bg);
+    padding-left: 12px;
+    padding-right: 12px;
+    margin: 0 -12px;
+    border-radius: 3px;
+  }
+  .project-info { min-width: 0; }
+  .project-name {
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .project-dash {
+    color: var(--ink-faint);
+    margin: 0 6px;
+    font-weight: 300;
+  }
+  .project-desc {
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+  .project-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  /* --- Value props --- */
+  .value-list {
+    list-style: none;
+    counter-reset: val;
+  }
+  .value-list li {
+    counter-increment: val;
+    padding: 10px 0;
+    font-size: 16px;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .value-list li::before {
+    content: '0' counter(val);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+
+  /* --- Thinking about --- */
+  .thinking-list {
+    list-style: none;
+  }
+  .thinking-list li {
+    padding: 14px 0;
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--rule);
+    font-style: italic;
+  }
+  .thinking-list li:last-child { border-bottom: none; }
+
+  /* --- Discovery --- */
+  .discovery {
+    display: block;
+    padding: 20px 24px;
+    background: var(--bg-warm);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    transition: border-color 0.15s;
+  }
+  .discovery:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+  .discovery-title {
+    font-family: var(--body);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.45;
+    margin-bottom: 6px;
+  }
+  .discovery-source {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+  }
+
+  /* --- Contact --- */
+  .contact-text {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.72;
+  }
+
+  /* --- Footer --- */
+  footer {
+    padding: 40px 0 52px;
+    border-top: 2px solid var(--rule-heavy);
+    margin-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    opacity: 0;
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: 0.6s;
+  }
+  .footer-left {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+  }
+  .footer-right {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+  .footer-right a {
+    color: var(--ink-muted);
+    margin-left: 16px;
+  }
+  .footer-right a:hover { color: var(--accent); }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .tagline { font-size: 28px; }
+    .hero { padding: 40px 0 36px; }
+    .section { padding: 32px 0; }
+    .project-row {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+    .project-row:hover {
+      margin: 0; padding-left: 0; padding-right: 0;
+    }
+    footer { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="header-inner">
+      <a href="#" class="site-name">Rachel Clemo</a>
+      <nav>
+        <a href="#writing">Thinking</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 class="tagline">AI is changing financial services workflows. <em>I'm figuring out how.</em></h1>
+    <div class="bio">
+      <p>Hi, I'm Rachel. I've spent 7+ years in software investing at <a href="https://hgcapital.com" target="_blank">Hg</a> and <a href="https://www.highlandeurope.com" target="_blank">Highland Europe</a> across buyout and high-growth minority investing, covering the full value chain from sourcing through diligence, execution and serving on boards.</p>
+      <p>Over that time, I've seen multiple approaches to how investors price risk capital and have come away with a firm belief: while judgement cannot be outsourced, heuristics can be explained and processes can be mapped. There's more in common between how investors work than most would admit. A lot of the workflows are repetitive, and that means there's a real AI opportunity sitting in plain sight.</p>
+      <p>Right now I'm spending a bunch of time building real tools in my CLI. This site is my effort to build in public. If any of this resonates with you, drop me a note.</p>
+    </div>
+  </section>
+
+
+  <section class="section" id="writing">
+    <div class="section-label">Thinking about</div>
+    <ul class="thinking-list">
+      <li>How you surface heuristics that people don't even know they're applying</li>
+      <li>Whether we'll all move towards post-training our own models to maintain cognitive distinctness vs our competitors</li>
+      <li>Whether the SaaSpocalypse is a convenient cover for bad asset selection in maturing markets, and actually a get-out-of-jail-free card for some</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="section-label">Discovery of the week</div>
+    <a href="https://theagenticanalyst.substack.com/p/from-2-days-to-50-minutes-agentic" target="_blank" class="discovery">
+      <div class="discovery-title">From 2 Days to 50 Minutes: Agentic Research in Practice</div>
+      <span class="discovery-source">Alistair Smallwood · The Agentic Analyst · March 2026</span>
+    </a>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="section-label">Contact</div>
+    <p class="contact-text">
+      <a href="https://www.linkedin.com/in/rachelclemo" target="_blank">LinkedIn</a>
+    </p>
+  </section>
+
+  <footer>
+    <span class="footer-left">© 2026 Rachel Clemo</span>
+    <span class="footer-right">
+      <a href="https://www.linkedin.com/in/rachelclemo" target="_blank">LinkedIn</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>
