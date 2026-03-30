@@ -73,5 +73,5 @@ Find this block in `index.html` and swap in the new link, title, author and date
 ## Before you publish: checklist
 
 - [ ] Replace `rachel@example.com` with your real email address
-- [ ] Check the LinkedIn URL is correct: `linkedin.com/in/rachelclemo`
+- [ ] Check the LinkedIn URL is correct: `linkedin.com/in/rachel-clemo-3a376a33`
 - [ ] Check the Highland Europe URL works
